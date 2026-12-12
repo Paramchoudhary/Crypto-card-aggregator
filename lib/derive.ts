@@ -1,5 +1,63 @@
-import type { CryptoCard } from '@/lib/types';
+import type { CryptoCard, RegionCode, RewardPlan } from '@/lib/types';
 import { formatMoney, formatPct } from '@/lib/format';
+import { countryByCode } from '@/lib/data/countries';
+
+const REGION_NAMES: Record<RegionCode, string> = {
+  GLOBAL: 'worldwide',
+  US: 'the US',
+  CA: 'Canada',
+  UK: 'the UK',
+  EEA: 'the EEA',
+  CH: 'Switzerland',
+  LATAM: 'Latin America',
+  APAC: 'Asia-Pacific',
+  MENA: 'the Middle East',
+  AFRICA: 'Africa',
+  OCEANIA: 'Oceania',
+};
+
+export const placeName = (code: string) => REGION_NAMES[code as RegionCode] ?? countryByCode.get(code)?.name ?? code;
+
+const listNames = (codes: string[]) => {
+  const names = codes.map(placeName);
+  return names.length <= 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+};
+
+const usd = (n: number) => formatMoney(n, 'USD', 0);
+
+/** Plain-English description of a plan's reward bands, e.g. "3% on the first $2,000, then 1%". */
+export function describeBands(plan: RewardPlan): string {
+  const bands = plan.bands;
+  let text: string;
+  if (bands.every((b) => b.rate === 0)) text = 'No rewards';
+  else if (bands.length === 1) text = `${formatPct(bands[0].rate)} on everything`;
+  else if (plan.wholeSpendTiers) {
+    text = bands
+      .map((b, i) =>
+        b.upTo == null ? `${formatPct(b.rate)} above ${usd(bands[i - 1]?.upTo ?? 0)}` : `${formatPct(b.rate)} up to ${usd(b.upTo)}`,
+      )
+      .join(', ');
+    text += ' of monthly spend (rate applies to all of it)';
+  } else {
+    text = bands
+      .map((b, i) => {
+        if (i === 0) return `${formatPct(b.rate)} on the first ${usd(b.upTo ?? 0)}`;
+        if (b.upTo == null) return b.rate === 0 ? 'nothing after' : `${formatPct(b.rate)} after`;
+        return `${formatPct(b.rate)} up to ${usd(b.upTo)}`;
+      })
+      .join(', then ');
+    text += ' a month';
+  }
+  if (plan.monthlyCapUsd != null) text += ` · capped at ${usd(plan.monthlyCapUsd)}/month`;
+  return text;
+}
+
+/** Who can use a plan, e.g. "Only for residents of the EEA". */
+export function planScope(plan: RewardPlan): string | null {
+  if (plan.onlyIn) return `Only for residents of ${listNames(plan.onlyIn)}`;
+  if (plan.notIn) return `Not for residents of ${listNames(plan.notIn)}`;
+  return null;
+}
 
 export const hasNoAnnualFee = (card: CryptoCard) => /^free/i.test(card.annualFee);
 export const hasZeroFx = (card: CryptoCard) => card.fxFeePct === 0;
