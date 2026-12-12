@@ -6,6 +6,7 @@ import { getCountry, spendCurrencies } from '@/lib/data/countries';
 import { availabilityIn, type AvailabilityLevel } from '@/lib/availability';
 import { rankCards, type CardResult } from '@/lib/rewards';
 import { fromUsd, toUsd, type Rates } from '@/lib/fx';
+import { niceRound } from '@/lib/format';
 import { useVisitorCountry } from '@/lib/useVisitorCountry';
 
 export interface CalcState {
@@ -16,12 +17,6 @@ export interface CalcState {
   includeLockups: boolean;
   includeInvite: boolean;
 }
-
-export const niceRound = (x: number) => {
-  if (x <= 0) return 0;
-  const magnitude = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1);
-  return Math.round(x / magnitude) * magnitude;
-};
 
 export interface RankedRow extends CardResult {
   level?: AvailabilityLevel;

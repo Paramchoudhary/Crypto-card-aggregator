@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { ChevronDown, Info, MapPin, Trophy } from 'lucide-react';
 import type { CryptoCard } from '@/lib/types';
 import { countries, spendCurrencies } from '@/lib/data/countries';
-import { formatDate, formatMoney, formatPct } from '@/lib/format';
+import { formatDate, formatMoney, formatPct, niceRound } from '@/lib/format';
 import { fromUsd, type RatesSnapshot } from '@/lib/fx';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
@@ -13,7 +13,7 @@ import { CardArt } from '@/components/cards/CardArt';
 import { AvailabilityBadge } from '@/components/cards/Badges';
 import { GetCardButton } from '@/components/cards/GetCardButton';
 import { IssuerLogo } from '@/components/cards/IssuerLogo';
-import { niceRound, useCalcState, type RankedRow } from './useCalcState';
+import { useCalcState, type RankedRow } from './useCalcState';
 
 function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
   return (

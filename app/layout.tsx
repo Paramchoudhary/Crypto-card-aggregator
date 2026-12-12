@@ -4,7 +4,7 @@ import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
-import { Analytics, CONSENT_REGIONS } from '@/components/site/Analytics';
+import { Analytics } from '@/components/site/Analytics';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { JsonLd } from '@/components/site/JsonLd';
 import { CompareProvider } from '@/components/compare/CompareProvider';
@@ -12,12 +12,14 @@ import { CompareTray } from '@/components/compare/CompareTray';
 import { cards, LAST_REVIEWED } from '@/lib/data/cards';
 import { formatDate } from '@/lib/format';
 import { absoluteUrl, site } from '@/lib/site';
+import { RSS_ALTERNATE } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: '%s | CryptoAgg' },
   description: site.description,
   applicationName: site.name,
+  alternates: { types: RSS_ALTERNATE },
   authors: [{ name: 'CryptoAgg', url: site.url }],
   keywords: [
     'crypto card',
@@ -105,7 +107,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
           <CompareTray />
         </CompareProvider>
-        <ConsentBanner regions={CONSENT_REGIONS} />
+        <ConsentBanner />
         <JsonLd data={organizationLd} />
         <Analytics />
       </body>

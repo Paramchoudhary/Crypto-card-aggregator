@@ -33,3 +33,10 @@ export function formatDate(iso: string, style: 'long' | 'short' = 'long') {
 }
 
 export const plural = (count: number, word: string, pluralWord = `${word}s`) => `${count} ${count === 1 ? word : pluralWord}`;
+
+/** Rounds to two significant digits, e.g. 138,855 → 140,000. */
+export const niceRound = (x: number) => {
+  if (x <= 0) return 0;
+  const magnitude = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1);
+  return Math.round(x / magnitude) * magnitude;
+};

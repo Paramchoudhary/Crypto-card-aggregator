@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 
+export const RSS_ALTERNATE = { 'application/rss+xml': [{ url: '/updates/feed.xml', title: `${site.name} updates` }] };
+
 export function pageMetadata({
   title,
   description,
@@ -17,7 +19,7 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: RSS_ALTERNATE },
     openGraph: {
       type: 'website',
       siteName: site.name,
