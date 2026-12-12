@@ -33,7 +33,7 @@ export default function ComparePage() {
 
       <section className="mt-20 border-t border-line pt-14">
         <SectionHeading eyebrow="Head to head" title="Popular comparisons" />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {popularPairs.map(([a, b]) => {
             const left = getCard(a)!;
             const right = getCard(b)!;

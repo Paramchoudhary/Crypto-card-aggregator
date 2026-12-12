@@ -38,7 +38,7 @@ export function CardArt({ card, className, label = true }: { card: ArtCard; clas
   return (
     <div
       className={cn(
-        '@container relative isolate aspect-[1.586/1] w-full select-none overflow-hidden rounded-[4.5cqw] bg-linear-to-br shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15',
+        '@container relative isolate aspect-[1.586/1] w-full select-none overflow-hidden rounded-[4.5%/7.14%] bg-linear-to-br shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15',
         card.cardGradient,
         dark ? 'text-black/85' : 'text-white',
         className,

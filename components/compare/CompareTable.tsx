@@ -83,7 +83,7 @@ export function CompareTable({ cards, placement = 'compare' }: { cards: CryptoCa
   ];
 
   return (
-    <div className="no-scrollbar overflow-x-auto rounded-2xl border border-line bg-surface/60">
+    <div className="no-scrollbar relative overflow-x-auto rounded-2xl border border-line bg-surface/60">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <caption className="sr-only">Side-by-side comparison of {cards.map((c) => c.name).join(', ')}</caption>
         <thead>
