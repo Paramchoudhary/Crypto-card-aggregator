@@ -23,9 +23,18 @@ function VisaMark({ className, dark }: { className?: string; dark?: boolean }) {
   );
 }
 
+function AmexMark({ className }: { className?: string }) {
+  return (
+    <span role="img" aria-label="American Express" className={cn('inline-flex leading-none', className)}>
+      <span className="rounded-[0.2em] bg-[#2E77BC] px-[0.35em] py-[0.2em] text-[0.62em] font-extrabold tracking-tight text-white">AMEX</span>
+    </span>
+  );
+}
+
 export function NetworkMark({ network, dark, className }: { network: Network; dark?: boolean; className?: string }) {
   if (network === 'Mastercard') return <MastercardMark className={cn('h-[1.6em] w-auto', className)} />;
   if (network === 'Visa') return <VisaMark dark={dark} className={className} />;
+  if (network === 'American Express') return <AmexMark className={className} />;
   return (
     <span className={cn('flex items-center gap-[0.4em]', className)}>
       <VisaMark dark={dark} className="text-[0.8em]" />

@@ -33,17 +33,18 @@ function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange
 
 function ResultNotes({ row }: { row: RankedRow }) {
   const notes: string[] = [];
-  if (row.capped) notes.push('hits monthly cap');
-  if (row.fxApplied) notes.push(`${formatPct(row.fxPct)} FX fee applied`);
-  if (row.feeWaived) notes.push('fee waived at this spend');
-  if (row.plan.requires) notes.push(row.plan.requires.toLowerCase());
+  if (row.capped) notes.push('Hits the monthly cap');
+  if (row.fxApplied) notes.push(`${formatPct(row.fxPct)} FX fee`);
+  if (row.spendFeePct > 0) notes.push(`${formatPct(row.spendFeePct)} fee on every purchase`);
+  if (row.feeWaived) notes.push('Fee waived at this spend');
+  if (row.plan.requires) notes.push(row.plan.requires);
   if (notes.length === 0) return null;
   return <span className="text-xs text-muted">{notes.join(' · ')}</span>;
 }
 
 export function Calculator({ cards, rates }: { cards: CryptoCard[]; rates: RatesSnapshot }) {
   const calc = useCalcState(cards, rates.rates, { syncUrl: true });
-  const { state, update, setCurrency, country, ranked, unavailable, unmodelled, money } = calc;
+  const { state, update, setCurrency, country, ranked, unavailable, unmodelled, filtered, money } = calc;
   const fmt = (usd: number) => formatMoney(money(usd), state.currency, 0);
   const best = ranked[0];
   const runs = useRef(0);
@@ -151,10 +152,15 @@ export function Calculator({ cards, rates }: { cards: CryptoCard[]; rates: Rates
           <Switch
             checked={state.includeLockups}
             onChange={(v) => update({ includeLockups: v })}
-            label="Allow staking or holding requirements"
-            hint="Plans that need you to lock or hold a token or a balance."
+            label="Allow staking, balance or VIP requirements"
+            hint="Plans that need you to lock a token, keep a minimum balance or reach an exchange VIP level."
           />
-          <Switch checked={state.includeInvite} onChange={(v) => update({ includeInvite: v })} label="Include invite-only plans" />
+          <Switch
+            checked={state.includeInvite}
+            onChange={(v) => update({ includeInvite: v })}
+            label="Include invite or referral-based plans"
+            hint="Plans that need an access code or a number of referrals each month."
+          />
         </div>
         <p className="mt-4 text-xs leading-5 text-muted">
           Exchange rates {rates.live ? 'updated' : 'as of'} {formatDate(rates.updated, 'short')}. Estimates use each card&apos;s
@@ -184,13 +190,18 @@ export function Calculator({ cards, rates }: { cards: CryptoCard[]; rates: Rates
                   <span className="ml-1.5 text-base font-normal text-muted">/ year</span>
                 </p>
                 <p className="mt-1 text-sm text-zinc-400">
-                  {formatPct(best.effectiveRatePct)} effective return in {best.card.rewards?.asset}
+                  {best.card.rewards?.assetType === 'none'
+                    ? `${formatPct(Math.abs(best.effectiveRatePct))} effective cost (no rewards)`
+                    : `${formatPct(best.effectiveRatePct)} effective return in ${best.card.rewards?.asset}`}
                   {best.level && country ? ' · ' : ''}
                   {best.level && country && <AvailabilityBadge level={best.level} country={country.name} />}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-xs">
                   <span className="rounded-lg bg-white/[0.05] px-2.5 py-1 text-zinc-300">Rewards +{fmt(best.grossAnnualUsd)}</span>
                   {best.fxApplied && <span className="rounded-lg bg-white/[0.05] px-2.5 py-1 text-zinc-300">FX fees −{fmt(best.monthlyFxCostUsd * 12)}</span>}
+                  {best.monthlySpendFeeUsd > 0 && (
+                    <span className="rounded-lg bg-white/[0.05] px-2.5 py-1 text-zinc-300">Card fees −{fmt(best.monthlySpendFeeUsd * 12)}</span>
+                  )}
                   {best.annualFeeUsd > 0 && <span className="rounded-lg bg-white/[0.05] px-2.5 py-1 text-zinc-300">Fee −{fmt(best.annualFeeUsd)}</span>}
                   {best.capped && <span className="rounded-lg bg-warn/10 px-2.5 py-1 text-warn">Monthly cap reached</span>}
                 </div>
@@ -255,16 +266,23 @@ export function Calculator({ cards, rates }: { cards: CryptoCard[]; rates: Rates
           <div className="space-y-2">
             <p>
               Net earnings = rewards (after spend bands and monthly caps) − FX fees (when you spend in a currency the card doesn&apos;t
-              hold) − annual fee. Token rewards are valued at the time they are paid and can rise or fall.
+              hold) − fees charged on every purchase or top-up − annual fee. Token rewards are valued at the time they are paid and can
+              rise or fall. Fixed per-transaction fees are not included.
             </p>
             {unavailable > 0 && country && (
               <p>
                 {unavailable} cards are hidden because they are not available in {country.name}.
               </p>
             )}
+            {filtered > 0 && (
+              <p>
+                {filtered} {filtered === 1 ? 'card is' : 'cards are'} hidden by your plan filters (paid, staking, VIP or invite
+                requirements).
+              </p>
+            )}
             {unmodelled.length > 0 && (
               <p>
-                Not ranked (no verified reward rules yet):{' '}
+                Not ranked (reward rules not published):{' '}
                 {unmodelled.map((c, i) => (
                   <span key={c.id}>
                     <Link href={`/cards/${c.id}`} className="text-zinc-300 underline decoration-white/20 underline-offset-2 hover:text-white">

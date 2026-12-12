@@ -1,5 +1,5 @@
 export type CardType = 'Debit' | 'Prepaid' | 'Credit' | 'Secured Credit';
-export type Network = 'Visa' | 'Mastercard' | 'Visa/Mastercard';
+export type Network = 'Visa' | 'Mastercard' | 'Visa/Mastercard' | 'American Express';
 export type Custody = 'Custodial' | 'Self-Custody';
 export type Kyc = 'Required' | 'Light' | 'None';
 
@@ -12,7 +12,7 @@ export type Kyc = 'Required' | 'Light' | 'None';
  */
 export type CardStatus = 'live' | 'invite' | 'waitlist' | 'paused' | 'closing';
 
-export type RewardAssetType = 'stablecoin' | 'bitcoin' | 'token' | 'fiat' | 'points';
+export type RewardAssetType = 'stablecoin' | 'bitcoin' | 'token' | 'fiat' | 'points' | 'none';
 
 export type RegionCode =
   | 'GLOBAL'
@@ -42,13 +42,23 @@ export interface RewardPlan {
   feeWaiverMonthlySpendUsd?: number;
   /** Anything beyond a fee that is needed to unlock the plan, e.g. staking or holding a token. */
   requires?: string;
-  /** Treat the plan as "staking / holding required" in the calculator. */
+  /** Plan needs staking, a minimum balance, trading volume or VIP status. */
   requiresLockup?: boolean;
   invite?: boolean;
+  /** Plan only applies to residents of these region codes or ISO countries. */
+  onlyIn?: string[];
+  /** Plan doesn't apply to residents of these region codes or ISO countries. */
+  notIn?: string[];
   bands: RewardBand[];
+  /** The rate of the band your total monthly spend lands in applies to all of it. */
+  wholeSpendTiers?: boolean;
+  /** Plan only applies in months where spend reaches this amount (USD). */
+  minMonthlySpendUsd?: number;
   monthlyCapUsd?: number;
   /** Overrides the card-level FX fee for this plan. */
   fxFeePct?: number;
+  /** Overrides the card-level fee charged on every purchase or top-up. */
+  spendFeePct?: number;
   note?: string;
 }
 
@@ -64,8 +74,12 @@ export interface Availability {
   regions: RegionCode[];
   /** ISO 3166-1 alpha-2 codes where the card is explicitly unavailable. */
   excluded?: string[];
+  /** Whole regions where the card is unavailable, even if it is otherwise global. */
+  excludedRegions?: RegionCode[];
   /** ISO 3166-1 alpha-2 codes the issuer explicitly lists as supported. */
   confirmed?: string[];
+  /** The issuer publishes a full country list: anything not confirmed (or in a US/UK/CA/CH/EEA region) is unavailable. */
+  exhaustive?: boolean;
   countryCount?: number;
   /** India is the largest audience of this site, so it is tracked explicitly. */
   india: Tri;
@@ -100,6 +114,8 @@ export interface CryptoCard {
   /** Typical FX / non-base-currency fee in percent, null when unknown. */
   fxFeePct: number | null;
   fxFee: string;
+  /** Fee in percent charged on every purchase or top-up, whatever the currency. */
+  spendFeePct?: number;
   atm: string;
   signupBonus?: string;
   stakingRequired?: string;

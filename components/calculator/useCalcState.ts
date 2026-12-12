@@ -91,7 +91,7 @@ export function useCalcState(cards: CryptoCard[], rates: Rates, { syncUrl = fals
   const country = getCountry(state.country);
   const monthlySpendUsd = toUsd(state.amount, state.currency, rates);
 
-  const { ranked, unavailable, unmodelled } = useMemo(() => {
+  const { ranked, unavailable, unmodelled, filtered } = useMemo(() => {
     const available: CryptoCard[] = [];
     const levels = new Map<string, AvailabilityLevel>();
     let unavailableCount = 0;
@@ -112,16 +112,18 @@ export function useCalcState(cards: CryptoCard[], rates: Rates, { syncUrl = fals
       includePaidPlans: state.includePaid,
       includeLockups: state.includeLockups,
       includeInvite: state.includeInvite,
+      country,
     }).map((r) => ({ ...r, level: levels.get(r.card.id) }));
     const modelled = new Set(rows.map((r) => r.card.id));
     return {
       ranked: rows,
       unavailable: unavailableCount,
-      unmodelled: available.filter((c) => !modelled.has(c.id) && c.status !== 'closing'),
+      unmodelled: available.filter((c) => !c.rewards && c.status !== 'closing'),
+      filtered: available.filter((c) => c.rewards && !modelled.has(c.id)).length,
     };
   }, [cards, country, monthlySpendUsd, state.currency, state.includePaid, state.includeLockups, state.includeInvite]);
 
   const money = (usd: number) => fromUsd(usd, state.currency, rates);
 
-  return { state, update, setCurrency, country, monthlySpendUsd, ranked, unavailable, unmodelled, money, ready };
+  return { state, update, setCurrency, country, monthlySpendUsd, ranked, unavailable, unmodelled, filtered, money, ready };
 }

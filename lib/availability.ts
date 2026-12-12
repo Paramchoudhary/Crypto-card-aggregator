@@ -7,6 +7,7 @@ const SINGLE_COUNTRY_REGION: Partial<Record<RegionCode, string>> = { US: 'US', C
 export function availabilityIn(card: CryptoCard, country: Country): AvailabilityLevel {
   const { availability } = card;
   if (availability.excluded?.includes(country.code)) return 'unavailable';
+  if (availability.excludedRegions?.some((r) => country.regions.includes(r))) return 'unavailable';
   if (country.code === 'IN') {
     if (availability.india === 'yes') return 'confirmed';
     if (availability.india === 'no') return 'unavailable';
@@ -17,6 +18,7 @@ export function availabilityIn(card: CryptoCard, country: Country): Availability
     if (SINGLE_COUNTRY_REGION[region] === country.code) return 'confirmed';
     if (region === 'EEA' && country.regions.includes('EEA')) return 'confirmed';
   }
+  if (availability.exhaustive) return 'unavailable';
   if (availability.regions.some((r) => country.regions.includes(r))) return 'likely';
   if (availability.regions.includes('GLOBAL')) return 'likely';
   return 'unavailable';

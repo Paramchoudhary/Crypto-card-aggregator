@@ -1,5 +1,5 @@
 import type { CryptoCard } from '@/lib/types';
-import { formatPct } from '@/lib/format';
+import { formatMoney, formatPct } from '@/lib/format';
 
 export const hasNoAnnualFee = (card: CryptoCard) => /^free/i.test(card.annualFee);
 export const hasZeroFx = (card: CryptoCard) => card.fxFeePct === 0;
@@ -57,19 +57,19 @@ export function cons(card: CryptoCard): string[] {
   const list: string[] = [];
   if (card.status === 'invite' || card.status === 'waitlist') list.push('Invite or waitlist required');
   if (card.status === 'paused') list.push('New sign-ups are paused');
+  if (card.spendFeePct) list.push(`${formatPct(card.spendFeePct)} fee on every purchase or top-up`);
   if (!paysCashback(card)) list.push('No cashback programme');
   if (card.rewards?.assetType === 'token') list.push(`Rewards paid in ${card.rewards.asset}, a volatile token`);
-  if (card.rewards?.assetType === 'points') list.push('Rewards can only be used inside the issuer’s store');
+  if (card.rewards?.assetType === 'points') list.push('Rewards can only be used inside the issuer’s ecosystem');
   if ((card.fxFeePct ?? 0) >= 1.5) list.push(`${formatPct(card.fxFeePct!)} fee on foreign-currency spending`);
   if (needsStaking(card)) list.push('Best rates require staking or holding a token');
+  const cap = card.rewards?.plans.find((p) => p.monthlyCapUsd != null && p.annualFeeUsd === 0 && !p.requiresLockup)?.monthlyCapUsd;
+  if (cap) list.push(`Free-tier cashback capped at ${formatMoney(cap, 'USD', 0)}/month`);
   if (card.custody === 'Custodial') list.push('Custodial: the issuer holds your funds');
   if (!hasNoAnnualFee(card)) list.push('Upfront or annual card fee');
   if (card.virtualOnly) list.push('Virtual card only');
-  const caps = card.rewards?.plans.find((p) => p.monthlyCapUsd != null && p.annualFeeUsd === 0);
-  if (caps?.monthlyCapUsd) list.push(`Free-tier cashback capped at $${caps.monthlyCapUsd}/month`);
   if (card.availability.regions.length === 1 && card.availability.regions[0] !== 'GLOBAL')
     list.push(`Only available in ${card.regionsText}`);
-  if (card.statusNote) list.push(card.statusNote);
   return list.slice(0, 6);
 }
 
@@ -90,11 +90,11 @@ export function cardFaqs(card: CryptoCard): Faq[] {
       q: `How much cashback does the ${card.name} pay?`,
       a: card.cashbackMax
         ? `${card.rewardSummary}.${card.rewards?.notes?.length ? ` ${card.rewards.notes.join(' ')}` : ''}`
-        : `The ${card.name} does not currently pay cashback. ${card.rewardSummary === 'Cashback coming soon' ? 'The issuer says cashback is coming soon.' : ''}`.trim(),
+        : `The ${card.name} does not pay fixed cashback.${card.rewardSummary === 'No cashback' ? '' : ` ${card.rewardSummary}.`}`,
     },
     {
       q: `What fees does the ${card.name} charge?`,
-      a: `Annual fee: ${card.annualFee}. Foreign exchange: ${card.fxFee}. ATM: ${card.atm}.`,
+      a: `Card fees: ${card.annualFee}.${card.spendFeePct ? ` Every purchase or top-up costs about ${formatPct(card.spendFeePct)}.` : ''} Foreign exchange: ${card.fxFee}. ATM: ${card.atm}.`,
     },
     { q: `Is the ${card.name} available in India?`, a: india },
     {

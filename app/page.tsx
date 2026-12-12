@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { cards, editorsPicks, LAST_REVIEWED } from '@/lib/data/cards';
 import { closingSoon, graveyard, graveyardSorted } from '@/lib/data/graveyard';
 import { updatesSorted } from '@/lib/data/updates';
-import { featuredCountries } from '@/lib/data/countries';
+import { countries, featuredCountries } from '@/lib/data/countries';
 import { availabilityIn } from '@/lib/availability';
 import { getRates } from '@/lib/fx';
 import { pageMetadata, monthYear } from '@/lib/seo';
@@ -32,11 +32,11 @@ export const metadata = pageMetadata({
 const HOME_FAQ = [
   {
     q: 'What is the best crypto card right now?',
-    a: 'For most people it is the ether.fi Cash card: 3% back on the first $2,000 you spend each month, no annual fee, and your funds stay in self-custody. Ethena Pay pays more (4% on the first $2,500) but only in 48 countries outside the US, UK and EU. In the US, the Gemini Credit Card is the best crypto-rewards credit card. Use the calculator to see which card earns the most at your spending level.',
+    a: 'For most people it is ether.fi Cash: 3% back on the first $2,000 you spend each month with no annual fee, your funds stay in self-custody, and it works in 92 countries plus 30 US states. Ethena Pay pays more (4% on the first $2,500, paid in AVAX) in 48 countries including 31 US states, but not yet in the UK or EU. In the US, the Coinbase One Card (2% back in bitcoin on everything) is the strongest crypto credit card if you pay for Coinbase One, and the Gemini Credit Card is the best with no membership fee. Use the calculator to see which card earns the most at your spending level.',
   },
   {
     q: 'Which crypto cards work in India?',
-    a: 'Most big crypto cards do not accept Indian residents, including ether.fi Cash. Kripicard, a no-KYC virtual Visa, does. Several global cards (such as Jupiter, KAST, RedotPay and Bitget Wallet) serve the region but do not list India explicitly, so confirm in the app before applying. Our India page lists every option.',
+    a: 'Very few. Most big crypto cards, including ether.fi Cash, Jupiter, KAST, RedotPay, Bybit and Bitget Wallet, do not accept residents of India. Three cards explicitly do: Kripicard (instant virtual Visa or Mastercard, 4% + $1 per top-up), SolCard (virtual cards; the verified Platinum card has no top-up fee) and Xapo Bank (a licensed bank account with a $1,000 yearly membership). TapX and Kolo do not say whether India is supported. Our India page compares every option.',
   },
   {
     q: 'What is the difference between custodial and self-custody cards?',
@@ -75,7 +75,7 @@ export default async function HomePage() {
         stats={[
           { label: 'Live cards', value: String(cards.length) },
           { label: 'Closures tracked', value: String(closedCount) },
-          { label: 'Country guides', value: String(featuredCountries.length) },
+          { label: 'Country guides', value: String(countries.length) },
         ]}
       />
 
