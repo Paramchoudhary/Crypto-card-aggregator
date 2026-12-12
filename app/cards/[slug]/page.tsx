@@ -110,7 +110,7 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
             <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl">{card.name}</h1>
             <p className="mt-2 text-sm text-muted">
               {card.type} {card.network} · {card.issuer}
-              {card.issuedBy ? ` · Issued by ${card.issuedBy}` : ''}
+              {card.issuedBy && !/^not disclosed/i.test(card.issuedBy) ? ` · Issued by ${card.issuedBy}` : ''}
             </p>
             {card.verdict && <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-zinc-300">{card.verdict}</p>}
 

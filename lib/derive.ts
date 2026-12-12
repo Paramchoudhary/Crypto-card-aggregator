@@ -41,12 +41,11 @@ export function describeBands(plan: RewardPlan): string {
   } else {
     text = bands
       .map((b, i) => {
-        if (i === 0) return `${formatPct(b.rate)} on the first ${usd(b.upTo ?? 0)}`;
-        if (b.upTo == null) return b.rate === 0 ? 'nothing after' : `${formatPct(b.rate)} after`;
+        if (i === 0) return `${formatPct(b.rate)} on the first ${usd(b.upTo ?? 0)} a month`;
+        if (b.upTo == null) return b.rate === 0 ? 'nothing above that' : `${formatPct(b.rate)} above that`;
         return `${formatPct(b.rate)} up to ${usd(b.upTo)}`;
       })
       .join(', then ');
-    text += ' a month';
   }
   if (plan.monthlyCapUsd != null) text += ` · capped at ${usd(plan.monthlyCapUsd)}/month`;
   return text;

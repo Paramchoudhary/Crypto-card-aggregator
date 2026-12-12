@@ -138,7 +138,9 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
             { label: 'Cards available', value: String(guide.available.length) },
             { label: 'Issuer-confirmed', value: String(guide.confirmed) },
             { label: 'Hold ' + country.currency, value: String(holdsLocal.length) },
-            { label: 'Top net / year', value: top ? money(top.netAnnualUsd) : '—' },
+            allNegative && top
+              ? { label: 'Lowest cost / year', value: money(-top.netAnnualUsd) }
+              : { label: 'Top net / year', value: top ? money(top.netAnnualUsd) : '—' },
           ].map((s) => (
             <div key={s.label} className="bg-surface px-4 py-3.5">
               <dt className="text-[11px] font-medium uppercase tracking-wider text-muted">{s.label}</dt>
@@ -161,14 +163,17 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
                 )}
               >
                 <span className={cn('font-mono text-xs font-semibold uppercase tracking-wider', i === 0 ? 'text-accent' : 'text-muted')}>
-                  {i === 0 ? 'Best in ' + country.name : `#${i + 1}`}
+                  {i === 0 ? `${allNegative ? 'Lowest cost' : 'Best'} in ${country.name}` : `#${i + 1}`}
                 </span>
-                <Link href={`/cards/${row.card.id}`} className="mt-4 block">
+                <Link href={`/cards/${row.card.id}`} className="mt-4 hidden md:block" tabIndex={-1} aria-hidden="true">
                   <CardArt card={row.card} />
                 </Link>
-                <Link href={`/cards/${row.card.id}`} className="mt-5 text-lg font-semibold text-white hover:text-accent">
-                  {row.card.name}
-                </Link>
+                <div className="mt-4 flex items-center gap-3 md:mt-5">
+                  <IssuerLogo src={row.card.logo} name={row.card.issuer} className="size-10 md:hidden" />
+                  <Link href={`/cards/${row.card.id}`} className="text-lg font-semibold text-white hover:text-accent">
+                    {row.card.name}
+                  </Link>
+                </div>
                 <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted">{row.card.rewardSummary}</p>
                 <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-4">
                   <div>
@@ -269,8 +274,11 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
         {usdGuide && usdGuide.ranked.length > 0 && (
           <section className="mt-14 border-t border-line pt-10">
             <h2 className="text-xl font-semibold tracking-tight text-white">If you mostly pay in US dollars</h2>
-            <p className="mt-2 text-sm text-muted">The same cards, ranked for {money(spendUsd)} a month of spending in USD.</p>
-            <ol className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <p className="mt-2 text-sm text-muted">
+              The same cards, ranked for {formatMoney(spendUsd, 'USD', 0)} a month spent in US dollars
+              {cur !== 'USD' ? ` (yearly amounts in ${cur})` : ''}.
+            </p>
+            <ol className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {usdGuide.ranked.slice(0, 6).map((row, i) => (
                 <li key={row.card.id} className="relative flex items-center gap-3 rounded-xl border border-line bg-surface/50 p-3">
                   <span className="w-4 text-center font-mono text-xs text-muted">{i + 1}</span>
@@ -289,7 +297,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
           <section className="mt-14 border-t border-line pt-10">
             <h2 className="text-xl font-semibold tracking-tight text-white">Also available in {country.name}</h2>
             <p className="mt-2 text-sm text-muted">Not ranked: these cards pay no fixed rewards, or only with staking, VIP levels or an invite.</p>
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {guide.others.map((card) => (
                 <li key={card.id} className="relative flex items-center gap-3 rounded-xl border border-line bg-surface/50 p-3">
                   <IssuerLogo src={card.logo} name={card.issuer} className="size-8" />

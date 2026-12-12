@@ -52,8 +52,10 @@ function reasonsToChoose(card: CryptoCard, other: CryptoCard): string[] {
   const reasons: string[] = [];
   const low = [netAt(card, 500), netAt(other, 500)];
   const high = [netAt(card, 5000), netAt(other, 5000)];
-  if (low[0] != null && (low[1] == null || low[0] > low[1] + 5)) reasons.push('You spend a few hundred dollars a month: it earns more at $500');
-  if (high[0] != null && (high[1] == null || high[0] > high[1] + 5)) reasons.push('You spend a lot: it earns more at $5,000 a month');
+  if (low[0] != null && (low[1] == null || low[0] > low[1] + 5))
+    reasons.push(`You spend a few hundred dollars a month: it ${low[0] > 0 ? 'earns more' : 'costs less'} at $500`);
+  if (high[0] != null && (high[1] == null || high[0] > high[1] + 5))
+    reasons.push(`You spend a lot: it ${high[0] > 0 ? 'earns more' : 'costs less'} at $5,000 a month`);
   if (card.fxFeePct != null && (other.fxFeePct == null || card.fxFeePct < other.fxFeePct))
     reasons.push(`You pay in foreign currencies: ${fxLabel(card)} FX fee vs ${fxLabel(other)}`);
   if ((card.spendFeePct ?? 0) < (other.spendFeePct ?? 0)) reasons.push(`You want to avoid the ${formatPct(other.spendFeePct!)} fee on every purchase`);
@@ -132,8 +134,8 @@ export default async function PairPage({ params }: { params: Promise<{ pair: str
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {[a, b].map((card) => (
-            <div key={card.id} className="flex flex-col gap-5 rounded-3xl border border-line bg-surface/60 p-5 sm:flex-row sm:items-center">
-              <Link href={`/cards/${card.id}`} className="w-full shrink-0 sm:w-48">
+            <div key={card.id} className="flex items-center gap-4 rounded-3xl border border-line bg-surface/60 p-4 sm:gap-5 sm:p-5">
+              <Link href={`/cards/${card.id}`} className="w-28 shrink-0 sm:w-48">
                 <CardArt card={card} />
               </Link>
               <div className="min-w-0">

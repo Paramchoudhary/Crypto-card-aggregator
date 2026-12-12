@@ -80,7 +80,9 @@ export function EarningsEstimator({ card, rates }: { card: CryptoCard; rates: Ra
               onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}
               className="h-11 w-32 bg-transparent px-3 font-mono text-base font-semibold tabular-nums text-white focus:outline-none"
             />
-            <span className="pr-3 text-xs text-muted">/month</span>
+            <span className="pr-3 text-xs text-muted" aria-hidden="true">
+              /month
+            </span>
           </label>
         </div>
         <input
@@ -99,15 +101,20 @@ export function EarningsEstimator({ card, rates }: { card: CryptoCard; rates: Ra
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line bg-linear-to-r from-accent/[0.07] to-transparent px-5 py-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-muted">
-              {noRewards ? 'Yearly cost at this spend' : 'Best free-to-join plan at this spend'}
+              {noRewards ? 'Yearly cost at this spend' : 'Best plan anyone can join, at this spend'}
             </p>
             <p className={cn('mt-1 font-mono text-3xl font-semibold tabular-nums', best.result.netAnnualUsd < 0 ? 'text-bad' : 'text-white')}>
-              {money(best.result.netAnnualUsd)}
+              {money(noRewards ? Math.abs(best.result.netAnnualUsd) : best.result.netAnnualUsd)}
               <span className="ml-1.5 text-sm font-normal text-muted">/ year</span>
             </p>
           </div>
           <p className="text-sm text-zinc-400">
-            {best.plan.name} plan · {formatPct(best.result.effectiveRatePct)} {noRewards ? 'net cost' : 'net return'}
+            {best.plan.name} plan ·{' '}
+            {best.result.netAnnualUsd < 0
+              ? `fees take ${formatPct(-best.result.effectiveRatePct)} of your spend${noRewards ? '' : ' after rewards'}`
+              : best.result.netAnnualUsd === 0
+                ? 'no net cost or reward'
+                : `${formatPct(best.result.effectiveRatePct)} net return`}
           </p>
         </div>
       )}
