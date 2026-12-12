@@ -26,7 +26,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Geist ·
 
 ## Run locally
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 20.9 to 26. The upper bound keeps Vercel from switching to a new major Node.js release without a code change.
 
 ```bash
 npm install
