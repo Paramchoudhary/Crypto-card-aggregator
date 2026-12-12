@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, ShieldAlert } from 'lucide-react';
 import type { GraveyardEntry } from '@/lib/types';
-import { closingSoon, graveyard, graveyardSorted } from '@/lib/data/graveyard';
+import { closedInLastYear, closesAt, graveyard, graveyardAt } from '@/lib/data/graveyard';
 import { formatDate } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -40,14 +40,12 @@ const LESSONS = [
   },
 ];
 
-function daysUntil(iso: string) {
-  return Math.ceil((new Date(`${iso}T23:59:00Z`).getTime() - Date.now()) / 86_400_000);
-}
+const daysUntil = (g: GraveyardEntry, now: number) => Math.ceil((closesAt(g) - now) / 86_400_000);
 
 export default function GraveyardPage() {
-  const thisYear = new Date().getUTCFullYear();
-  const recent = graveyard.filter((g) => g.date.startsWith(String(thisYear))).length;
-  const past = graveyardSorted.filter((g) => g.status !== 'closing');
+  const now = Date.now();
+  const recent = closedInLastYear(now);
+  const { closingSoon, past } = graveyardAt(now);
   const byYear = past.reduce<Record<string, GraveyardEntry[]>>((acc, g) => {
     (acc[g.date.slice(0, 4)] ??= []).push(g);
     return acc;
@@ -62,7 +60,7 @@ export default function GraveyardPage() {
         className="mt-6"
         eyebrow="Card graveyard"
         title={`${graveyard.length} crypto cards that closed, paused or were suspended`}
-        description={`${recent} of them in ${thisYear} alone. Crypto card programmes shut down more often than banks, sometimes with only days of notice. Check this list before you move money onto a new card.`}
+        description={`${recent} of them in the last 12 months alone. Crypto card programmes shut down more often than banks, sometimes with only days of notice. Check this list before you move money onto a new card.`}
       />
 
       {closingSoon.length > 0 && (
@@ -76,7 +74,7 @@ export default function GraveyardPage() {
           </h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {closingSoon.map((g) => {
-              const days = daysUntil(g.date);
+              const days = daysUntil(g, now);
               return (
                 <li key={g.name} className="rounded-2xl border border-bad/25 bg-bad/[0.05] p-5">
                   <div className="flex items-start justify-between gap-4">

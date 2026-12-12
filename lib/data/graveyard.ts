@@ -353,4 +353,16 @@ export const graveyard: GraveyardEntry[] = [
 
 export const graveyardSorted = [...graveyard].sort((a, b) => b.date.localeCompare(a.date));
 
-export const closingSoon = graveyardSorted.filter((g) => g.status === 'closing');
+export const closesAt = (g: GraveyardEntry) => new Date(`${g.date}T23:59:00Z`).getTime();
+
+/** Splits the graveyard at a moment in time: entries marked 'closing' count as closed once their final date has passed. */
+export function graveyardAt(now = Date.now()) {
+  const resolved = graveyardSorted.map((g) => (g.status === 'closing' && closesAt(g) <= now ? { ...g, status: 'closed' as const } : g));
+  return {
+    closingSoon: resolved.filter((g) => g.status === 'closing').reverse(),
+    past: resolved.filter((g) => g.status !== 'closing'),
+  };
+}
+
+export const closedInLastYear = (now = Date.now()) =>
+  graveyard.filter((g) => closesAt(g) <= now && now - closesAt(g) <= 365 * 86_400_000).length;

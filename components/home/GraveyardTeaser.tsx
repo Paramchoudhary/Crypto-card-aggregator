@@ -9,18 +9,25 @@ export function GraveyardTeaser({ entries, closing }: { entries: GraveyardEntry[
       <div className="flex flex-col justify-between rounded-2xl border border-bad/20 bg-linear-to-br from-bad/[0.07] to-surface/60 p-6">
         <div>
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bad">
-            <TriangleAlert className="size-4" aria-hidden="true" /> Closing soon
+            <TriangleAlert className="size-4" aria-hidden="true" /> {closing.length > 0 ? 'Closing soon' : 'Before you top up'}
           </p>
-          <ul className="mt-5 space-y-4">
-            {closing.map((g) => (
-              <li key={g.name}>
-                <p className="font-semibold text-white">
-                  {g.name} <span className="font-normal text-bad">· ends {formatDate(g.date, 'short')}</span>
-                </p>
-                <p className="mt-1 text-sm leading-6 text-zinc-400">{g.reason}</p>
-              </li>
-            ))}
-          </ul>
+          {closing.length > 0 ? (
+            <ul className="mt-5 space-y-4">
+              {closing.map((g) => (
+                <li key={g.name}>
+                  <p className="font-semibold text-white">
+                    {g.name} <span className="font-normal text-bad">· ends {formatDate(g.date, 'short')}</span>
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-zinc-400">{g.reason}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-5 text-sm leading-6 text-zinc-400">
+              Crypto card programmes close far more often than bank cards, sometimes with only days of notice. Keep only what you plan to
+              spend on a custodial card, and check whether its issuer has a history of shutting programmes down.
+            </p>
+          )}
         </div>
         <Link href="/graveyard" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-accent">
           See every closed card <ArrowRight className="size-4" aria-hidden="true" />

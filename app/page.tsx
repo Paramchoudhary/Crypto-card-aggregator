@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { cards, editorsPicks, LAST_REVIEWED } from '@/lib/data/cards';
-import { closingSoon, graveyard, graveyardSorted } from '@/lib/data/graveyard';
+import { closedInLastYear, graveyard, graveyardAt } from '@/lib/data/graveyard';
 import { updatesSorted } from '@/lib/data/updates';
 import { countries, featuredCountries } from '@/lib/data/countries';
 import { availabilityIn } from '@/lib/availability';
@@ -63,6 +63,7 @@ export default async function HomePage() {
     featuredCountries.map((c) => [c.code, cards.filter((card) => availabilityIn(card, c) !== 'unavailable').length]),
   );
   const closedCount = graveyard.length;
+  const { closingSoon, past } = graveyardAt();
 
   return (
     <>
@@ -128,10 +129,10 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="The graveyard"
             title="Cards that closed, so you don't get caught"
-            description={`${graveyard.filter((g) => g.date.startsWith('2026')).length} crypto card programmes closed or paused in 2026 alone.`}
+            description={`${closedInLastYear()} crypto card programmes closed or paused in the last 12 months alone.`}
           />
           <div className="mt-8">
-            <GraveyardTeaser entries={graveyardSorted.filter((g) => g.status !== 'closing').slice(0, 6)} closing={closingSoon} />
+            <GraveyardTeaser entries={past.slice(0, 6)} closing={closingSoon} />
           </div>
         </Container>
       </section>
