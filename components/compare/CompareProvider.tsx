@@ -18,6 +18,7 @@ interface CompareContextValue {
   has: (id: string) => boolean;
   toggle: (id: string) => void;
   remove: (id: string) => void;
+  set: (ids: string[]) => void;
   clear: () => void;
   isFull: boolean;
 }
@@ -65,6 +66,7 @@ export function CompareProvider({ children, cards }: { children: ReactNode; card
       has: (id) => ids.includes(id),
       toggle,
       remove: (id) => persist(ids.filter((x) => x !== id)),
+      set: (next) => persist([...new Set(next)].filter((id) => cardMap.has(id)).slice(0, MAX_COMPARE)),
       clear: () => persist([]),
       isFull: ids.length >= MAX_COMPARE,
     }),
