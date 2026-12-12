@@ -156,10 +156,14 @@ export function EarningsEstimator({ card, rates }: { card: CryptoCard; rates: Ra
                 </span>
                 {!locked && (
                   <span className="text-xs text-muted">
-                    {result.grossAnnualUsd > 0 && `+${money(result.grossAnnualUsd)} rewards`}
-                    {result.fxApplied && ` · −${money(result.monthlyFxCostUsd * 12)} FX`}
-                    {result.monthlySpendFeeUsd > 0 && ` · −${money(result.monthlySpendFeeUsd * 12)} fees`}
-                    {result.annualFeeUsd > 0 && ` · −${money(result.annualFeeUsd)} plan`}
+                    {[
+                      result.grossAnnualUsd > 0 && `+${money(result.grossAnnualUsd)} rewards`,
+                      result.fxApplied && `−${money(result.monthlyFxCostUsd * 12)} FX`,
+                      result.monthlySpendFeeUsd > 0 && `−${money(result.monthlySpendFeeUsd * 12)} fees`,
+                      result.annualFeeUsd > 0 && `−${money(result.annualFeeUsd)} plan`,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </span>
                 )}
               </div>

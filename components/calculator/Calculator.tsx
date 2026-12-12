@@ -190,11 +190,13 @@ export function Calculator({ cards, rates }: { cards: CryptoCard[]; rates: Rates
                   <span className="ml-1.5 text-base font-normal text-muted">/ year</span>
                 </p>
                 <p className="mt-1 text-sm text-zinc-400">
-                  {best.netAnnualUsd < 0
+                  {Math.round(best.netAnnualUsd) < 0
                     ? `${formatPct(-best.effectiveRatePct)} effective cost${best.card.rewards?.assetType === 'none' ? ' (no rewards)' : ' after rewards'}`
                     : best.card.rewards?.assetType === 'none'
                       ? 'No rewards and no fees at this spend'
-                      : `${formatPct(best.effectiveRatePct)} effective return in ${best.card.rewards?.asset}`}
+                      : Math.round(best.netAnnualUsd) === 0 && best.grossAnnualUsd > 0
+                        ? `Rewards in ${best.card.rewards?.asset} cancel out the fees`
+                        : `${formatPct(best.effectiveRatePct)} effective return in ${best.card.rewards?.asset}`}
                   {best.level && country ? ' · ' : ''}
                   {best.level && country && <AvailabilityBadge level={best.level} country={country.name} />}
                 </p>
