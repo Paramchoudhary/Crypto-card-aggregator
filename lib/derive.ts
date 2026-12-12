@@ -1,0 +1,117 @@
+import type { CryptoCard } from '@/lib/types';
+import { formatPct } from '@/lib/format';
+
+export const hasNoAnnualFee = (card: CryptoCard) => /^free/i.test(card.annualFee);
+export const hasZeroFx = (card: CryptoCard) => card.fxFeePct === 0;
+export const paysCashback = (card: CryptoCard) => (card.cashbackMax ?? 0) > 0;
+export const isCreditLike = (card: CryptoCard) => card.type === 'Credit' || card.type === 'Secured Credit';
+export const isLowKyc = (card: CryptoCard) => card.kyc !== 'Required';
+export const needsStaking = (card: CryptoCard) =>
+  Boolean(card.stakingRequired && /^yes/i.test(card.stakingRequired));
+
+export const custodyLabel = (card: CryptoCard) => (card.custody === 'Self-Custody' ? 'Self-custody' : 'Custodial');
+export const kycLabel = (card: CryptoCard) =>
+  card.kyc === 'None' ? 'No KYC' : card.kyc === 'Light' ? 'Light KYC' : 'Full KYC';
+
+export const cashbackLabel = (card: CryptoCard) =>
+  card.cashbackMax ? `Up to ${formatPct(card.cashbackMax)}` : card.rewardSummary.includes('soon') ? 'Coming soon' : 'None';
+
+export const fxLabel = (card: CryptoCard) => (card.fxFeePct == null ? 'Varies' : formatPct(card.fxFeePct));
+
+export function feeShort(card: CryptoCard) {
+  if (hasNoAnnualFee(card)) return 'Free';
+  const amount = card.annualFee.match(/(?:[$€£]|AUD\s?)[\d,.]+/);
+  return amount ? `From ${amount[0]}` : 'Varies';
+}
+
+export function featureTags(card: CryptoCard): string[] {
+  const tags: string[] = [];
+  tags.push(card.custody === 'Self-Custody' ? 'Self-custody' : 'Custodial');
+  if (card.kyc !== 'Required') tags.push(kycLabel(card));
+  if (isCreditLike(card)) tags.push(card.type);
+  if (card.metal) tags.push('Metal');
+  if (card.virtualOnly) tags.push('Virtual only');
+  if (card.mobilePay) tags.push('Apple/Google Pay');
+  if (card.rewards?.assetType === 'stablecoin') tags.push('Stablecoin rewards');
+  if (card.rewards?.assetType === 'bitcoin') tags.push('BTC rewards');
+  return tags;
+}
+
+export function pros(card: CryptoCard): string[] {
+  const list: string[] = [];
+  if ((card.cashbackMax ?? 0) >= 2) list.push(`Up to ${formatPct(card.cashbackMax!)} back${card.rewards ? ` in ${card.rewards.asset}` : ''}`);
+  if (hasNoAnnualFee(card)) list.push('No annual fee on the base plan');
+  if (hasZeroFx(card)) list.push('No foreign exchange fee');
+  if (card.custody === 'Self-Custody') list.push('Self-custody: you keep your keys until you spend');
+  if (card.kyc === 'None') list.push('No identity verification needed');
+  else if (card.kyc === 'Light') list.push('Light KYC sign-up');
+  if (isCreditLike(card)) list.push('Spend on credit without selling your crypto');
+  if (card.metal) list.push('Metal card option');
+  if (card.availability.regions.includes('GLOBAL') || (card.availability.countryCount ?? 0) >= 100)
+    list.push(`Wide coverage${card.availability.countryCount ? ` (${card.availability.countryCount}+ countries)` : ''}`);
+  if (card.mobilePay) list.push('Apple Pay / Google Pay support');
+  return list.slice(0, 6);
+}
+
+export function cons(card: CryptoCard): string[] {
+  const list: string[] = [];
+  if (card.status === 'invite' || card.status === 'waitlist') list.push('Invite or waitlist required');
+  if (card.status === 'paused') list.push('New sign-ups are paused');
+  if (!paysCashback(card)) list.push('No cashback programme');
+  if (card.rewards?.assetType === 'token') list.push(`Rewards paid in ${card.rewards.asset}, a volatile token`);
+  if (card.rewards?.assetType === 'points') list.push('Rewards can only be used inside the issuer’s store');
+  if ((card.fxFeePct ?? 0) >= 1.5) list.push(`${formatPct(card.fxFeePct!)} fee on foreign-currency spending`);
+  if (needsStaking(card)) list.push('Best rates require staking or holding a token');
+  if (card.custody === 'Custodial') list.push('Custodial: the issuer holds your funds');
+  if (!hasNoAnnualFee(card)) list.push('Upfront or annual card fee');
+  if (card.virtualOnly) list.push('Virtual card only');
+  const caps = card.rewards?.plans.find((p) => p.monthlyCapUsd != null && p.annualFeeUsd === 0);
+  if (caps?.monthlyCapUsd) list.push(`Free-tier cashback capped at $${caps.monthlyCapUsd}/month`);
+  if (card.availability.regions.length === 1 && card.availability.regions[0] !== 'GLOBAL')
+    list.push(`Only available in ${card.regionsText}`);
+  if (card.statusNote) list.push(card.statusNote);
+  return list.slice(0, 6);
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export function cardFaqs(card: CryptoCard): Faq[] {
+  const india =
+    card.availability.india === 'yes'
+      ? `Yes. The ${card.name} accepts users in India.`
+      : card.availability.india === 'no'
+        ? `No. The ${card.name} is not available to residents of India. Available regions: ${card.regionsText}.`
+        : `${card.issuer} does not clearly list India. Coverage: ${card.regionsText}. Check eligibility in the app before applying.`;
+  return [
+    {
+      q: `How much cashback does the ${card.name} pay?`,
+      a: card.cashbackMax
+        ? `${card.rewardSummary}.${card.rewards?.notes?.length ? ` ${card.rewards.notes.join(' ')}` : ''}`
+        : `The ${card.name} does not currently pay cashback. ${card.rewardSummary === 'Cashback coming soon' ? 'The issuer says cashback is coming soon.' : ''}`.trim(),
+    },
+    {
+      q: `What fees does the ${card.name} charge?`,
+      a: `Annual fee: ${card.annualFee}. Foreign exchange: ${card.fxFee}. ATM: ${card.atm}.`,
+    },
+    { q: `Is the ${card.name} available in India?`, a: india },
+    {
+      q: `Is the ${card.name} self-custodial?`,
+      a:
+        card.custody === 'Self-Custody'
+          ? `Yes. Funds stay in a wallet you control until the moment you pay.`
+          : `No. ${card.issuer} holds your funds in a custodial account, so you rely on the company to keep them safe.`,
+    },
+    {
+      q: `Do I need KYC for the ${card.name}?`,
+      a:
+        card.kyc === 'None'
+          ? 'No identity verification is required to get the card.'
+          : card.kyc === 'Light'
+            ? 'Only light verification is needed (typically email and phone, sometimes basic ID).'
+            : 'Yes. Full identity verification (government ID and usually proof of address) is required.',
+    },
+  ];
+}
