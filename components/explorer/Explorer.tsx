@@ -86,7 +86,8 @@ export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]
   const [expanded, setExpanded] = useState(false);
   const [dismissedSuggestion, setDismissedSuggestion] = useState(false);
   const visitorCountry = useVisitorCountry();
-  const topRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setState(readUrl());
@@ -96,6 +97,21 @@ export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]
   useEffect(() => {
     if (ready) writeUrl(state);
   }, [state, ready]);
+
+  const filterKey = [state.q, state.country, state.flags.join(','), state.network, state.sort].join('|');
+  const lastFilterKey = useRef(filterKey);
+  useEffect(() => {
+    if (lastFilterKey.current === filterKey) return;
+    lastFilterKey.current = filterKey;
+    const bar = barRef.current;
+    const results = resultsRef.current;
+    if (!bar || !results) return;
+    // When the visitor filters from deep in the list, the shorter result set would otherwise sit above the viewport.
+    // The bar may no longer be pinned once the list shrinks, so use where it sits while pinned.
+    const pinnedBottom = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight;
+    const top = results.getBoundingClientRect().top;
+    if (top < pinnedBottom) window.scrollTo({ top: window.scrollY + top - pinnedBottom - 12, behavior: 'instant' });
+  }, [filterKey]);
 
   const update = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch }));
 
@@ -162,9 +178,9 @@ export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]
     !dismissedSuggestion && !state.country && visitorCountry ? getCountry(visitorCountry) : undefined;
 
   return (
-    <div ref={topRef} className="scroll-mt-24">
+    <div className="scroll-mt-24">
       {heading}
-      <div className="sticky top-16 z-30 -mx-4 border-y border-line bg-ink/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:px-3">
+      <div ref={barRef} className="sticky top-16 z-30 -mx-4 border-y border-line bg-ink/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:px-3">
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative min-w-0 flex-1 basis-full sm:basis-64">
             <span className="sr-only">Search cards</span>
@@ -297,7 +313,7 @@ export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]
         </div>
       )}
 
-      <div className="mt-5 flex items-center justify-between text-sm text-muted" aria-live="polite">
+      <div ref={resultsRef} className="mt-5 flex items-center justify-between text-sm text-muted" aria-live="polite">
         <p>
           Showing <span className="font-medium text-white">{shown.length}</span> of {limited ? results.length : cards.length} cards
           {country ? (
