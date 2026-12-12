@@ -79,9 +79,11 @@ function writeUrl(state: State) {
 
 const STATUS_PENALTY: Record<CryptoCard['status'], number> = { live: 0, invite: 300, waitlist: 600, paused: 800, closing: 2000 };
 
-export function Explorer({ cards, heading }: { cards: CryptoCard[]; heading?: ReactNode }) {
+/** `initialLimit` shows only the first results until the visitor filters, searches or expands the list. */
+export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]; heading?: ReactNode; initialLimit?: number }) {
   const [state, setState] = useState<State>(INITIAL);
   const [ready, setReady] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [dismissedSuggestion, setDismissedSuggestion] = useState(false);
   const visitorCountry = useVisitorCountry();
   const topRef = useRef<HTMLDivElement>(null);
@@ -154,6 +156,8 @@ export function Explorer({ cards, heading }: { cards: CryptoCard[]; heading?: Re
   }, [cards, state.q, state.flags, state.network, state.sort, country, valueAtDefault]);
 
   const activeCount = state.flags.length + (state.q ? 1 : 0) + (state.country ? 1 : 0) + (state.network ? 1 : 0);
+  const limited = initialLimit != null && !expanded && activeCount === 0 && results.length > initialLimit;
+  const shown = limited ? results.slice(0, initialLimit) : results;
   const suggestion =
     !dismissedSuggestion && !state.country && visitorCountry ? getCountry(visitorCountry) : undefined;
 
@@ -295,7 +299,7 @@ export function Explorer({ cards, heading }: { cards: CryptoCard[]; heading?: Re
 
       <div className="mt-5 flex items-center justify-between text-sm text-muted" aria-live="polite">
         <p>
-          Showing <span className="font-medium text-white">{results.length}</span> of {cards.length} cards
+          Showing <span className="font-medium text-white">{shown.length}</span> of {limited ? results.length : cards.length} cards
           {country ? (
             <>
               {' '}
@@ -325,8 +329,8 @@ export function Explorer({ cards, heading }: { cards: CryptoCard[]; heading?: Re
           </button>
         </div>
       ) : state.view === 'grid' ? (
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {results.map(({ card, level }) => (
+        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map(({ card, level }) => (
             <CardTile key={card.id} card={card} availability={level && country ? { level, country: country.name } : undefined} />
           ))}
         </div>
@@ -340,9 +344,25 @@ export function Explorer({ cards, heading }: { cards: CryptoCard[]; heading?: Re
             <span>Custody</span>
             <span className="w-[8.5rem]" />
           </div>
-          {results.map(({ card, level }) => (
+          {shown.map(({ card, level }) => (
             <CardRow key={card.id} card={card} availability={level && country ? { level, country: country.name } : undefined} />
           ))}
+        </div>
+      )}
+
+      {limited && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              setExpanded(true);
+              track('explorer_show_all', { count: results.length });
+            }}
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-white/[0.06] px-5 text-sm font-semibold text-white ring-1 ring-inset ring-white/10 transition hover:bg-white/[0.1]"
+          >
+            Show all {results.length} cards
+            <ChevronDown className="size-4" aria-hidden="true" />
+          </button>
         </div>
       )}
     </div>

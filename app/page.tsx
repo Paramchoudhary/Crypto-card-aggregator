@@ -101,6 +101,7 @@ export default async function HomePage() {
         <Container>
           <Explorer
             cards={cards}
+            initialLimit={9}
             heading={
               <SectionHeading
                 className="mb-6"
