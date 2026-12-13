@@ -158,8 +158,8 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
               <li
                 key={row.card.id}
                 className={cn(
-                  'relative flex flex-col rounded-3xl border bg-surface/70 p-5',
-                  i === 0 ? 'border-accent/30 shadow-[0_0_0_1px_rgba(209,248,102,0.08),0_30px_80px_-40px_rgba(209,248,102,0.35)]' : 'border-line',
+                  'relative flex flex-col rounded-3xl border p-5',
+                  i === 0 ? 'border-white/20 bg-surface-2/80' : 'border-line bg-surface/70',
                 )}
               >
                 <span className={cn('font-mono text-xs font-semibold uppercase tracking-wider', i === 0 ? 'text-accent' : 'text-muted')}>
@@ -170,7 +170,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
                 </Link>
                 <div className="mt-4 flex items-center gap-3 md:mt-5">
                   <IssuerLogo src={row.card.logo} name={row.card.issuer} className="size-10 md:hidden" />
-                  <Link href={`/cards/${row.card.id}`} className="text-lg font-semibold text-white hover:text-accent">
+                  <Link href={`/cards/${row.card.id}`} className="text-lg font-semibold text-white decoration-white/30 underline-offset-4 hover:underline">
                     {row.card.name}
                   </Link>
                 </div>
@@ -241,7 +241,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
                 <span className="w-5 shrink-0 text-center font-mono text-sm text-muted">{i + 1}</span>
                 <IssuerLogo src={row.card.logo} name={row.card.issuer} className="size-10 shrink-0" />
                 <div className="min-w-0 flex-1 basis-40">
-                  <Link href={`/cards/${row.card.id}`} className="font-semibold text-white after:absolute after:inset-0 hover:text-accent">
+                  <Link href={`/cards/${row.card.id}`} className="font-semibold text-white after:absolute after:inset-0 decoration-white/30 underline-offset-4 hover:underline">
                     {row.card.name}
                   </Link>
                   <p className="mt-0.5 line-clamp-1 text-xs text-muted">
@@ -283,7 +283,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
                 <li key={row.card.id} className="relative flex items-center gap-3 rounded-xl border border-line bg-surface/50 p-3">
                   <span className="w-4 text-center font-mono text-xs text-muted">{i + 1}</span>
                   <IssuerLogo src={row.card.logo} name={row.card.issuer} className="size-8" />
-                  <Link href={`/cards/${row.card.id}`} className="min-w-0 flex-1 truncate text-sm font-medium text-white after:absolute after:inset-0 hover:text-accent">
+                  <Link href={`/cards/${row.card.id}`} className="min-w-0 flex-1 truncate text-sm font-medium text-white after:absolute after:inset-0 decoration-white/30 underline-offset-4 hover:underline">
                     {row.card.name}
                   </Link>
                   <span className={cn('font-mono text-sm', row.netAnnualUsd < 0 ? 'text-bad' : 'text-white')}>{money(row.netAnnualUsd)}/yr</span>
@@ -302,7 +302,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
                 <li key={card.id} className="relative flex items-center gap-3 rounded-xl border border-line bg-surface/50 p-3">
                   <IssuerLogo src={card.logo} name={card.issuer} className="size-8" />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/cards/${card.id}`} className="block truncate text-sm font-medium text-white after:absolute after:inset-0 hover:text-accent">
+                    <Link href={`/cards/${card.id}`} className="block truncate text-sm font-medium text-white after:absolute after:inset-0 decoration-white/30 underline-offset-4 hover:underline">
                       {card.name}
                     </Link>
                     <p className="truncate text-xs text-muted">{card.rewardSummary}</p>

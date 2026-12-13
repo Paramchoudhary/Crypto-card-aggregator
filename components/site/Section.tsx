@@ -7,8 +7,8 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn('inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent', className)}>
-      <span className="h-px w-5 bg-accent/60" aria-hidden="true" />
+    <p className={cn('inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400', className)}>
+      <span className="h-px w-5 bg-zinc-600" aria-hidden="true" />
       {children}
     </p>
   );

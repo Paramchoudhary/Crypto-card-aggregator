@@ -15,7 +15,7 @@ export function PicksRibbon({ picks }: { picks: CryptoCard[] }) {
         >
           <CardArt card={card} />
           <div className="mt-3.5 flex items-center justify-between gap-2">
-            <span className="truncate font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-accent">{card.editorsPick?.label}</span>
+            <span className="truncate font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-400">{card.editorsPick?.label}</span>
             <ArrowUpRight className="size-4 shrink-0 text-zinc-600 transition group-hover:text-accent" aria-hidden="true" />
           </div>
           <p className="mt-1 truncate font-semibold text-white">{card.name}</p>

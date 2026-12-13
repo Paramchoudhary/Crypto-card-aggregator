@@ -41,7 +41,7 @@ export function CardTile({ card, availability, placement = 'tile', className }: 
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="truncate text-[15px] font-semibold tracking-tight text-white">
-            <Link href={`/cards/${card.id}`} className="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+            <Link href={`/cards/${card.id}`} className="decoration-white/30 underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:underline">
               {card.name}
             </Link>
           </h3>

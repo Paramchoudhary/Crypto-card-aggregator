@@ -240,7 +240,7 @@ export function Calculator({ cards, rates }: { cards: CryptoCard[]; rates: Rates
                   <div className="flex min-w-0 items-center gap-3">
                     <IssuerLogo src={row.card.logo} name={row.card.issuer} className="size-9" />
                     <div className="min-w-0">
-                      <Link href={`/cards/${row.card.id}`} className="block truncate text-sm font-medium text-white hover:text-accent">
+                      <Link href={`/cards/${row.card.id}`} className="block truncate text-sm font-medium text-white decoration-white/30 underline-offset-4 hover:underline">
                         {row.card.name}
                         {row.card.rewards && row.card.rewards.plans.length > 1 && <span className="text-muted"> · {row.plan.name}</span>}
                       </Link>

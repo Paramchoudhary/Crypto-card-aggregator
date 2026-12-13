@@ -273,7 +273,7 @@ export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]
                 aria-pressed={on}
                 className={cn(
                   'h-8 shrink-0 rounded-full px-3 text-xs font-medium ring-1 ring-inset transition',
-                  on ? 'bg-white text-black ring-white' : 'bg-white/[0.03] text-zinc-300 ring-white/10 hover:bg-white/[0.07] hover:text-white',
+                  on ? 'bg-accent text-accent-ink ring-accent' : 'bg-white/[0.03] text-zinc-300 ring-white/10 hover:bg-white/[0.07] hover:text-white',
                 )}
               >
                 {n}

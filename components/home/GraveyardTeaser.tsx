@@ -29,7 +29,7 @@ export function GraveyardTeaser({ entries, closing }: { entries: GraveyardEntry[
             </p>
           )}
         </div>
-        <Link href="/graveyard" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-accent">
+        <Link href="/graveyard" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white decoration-white/30 underline-offset-4 hover:underline">
           See every closed card <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>

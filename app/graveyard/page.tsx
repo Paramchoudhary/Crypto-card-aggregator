@@ -66,10 +66,7 @@ export default function GraveyardPage() {
       {closingSoon.length > 0 && (
         <section className="mt-12" aria-labelledby="closing-soon">
           <h2 id="closing-soon" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-bad">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-bad opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-bad" />
-            </span>
+            <span className="size-2 rounded-full bg-bad" aria-hidden="true" />
             Closing soon
           </h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">

@@ -96,9 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -top-[28rem] left-1/2 h-[46rem] w-[80rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(209,248,102,0.09),transparent)]" />
-          <div className="absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,0.10),transparent)]" />
-          <div className="bg-grid mask-radial absolute inset-x-0 top-0 h-[60rem]" />
+          <div className="absolute -top-[30rem] left-1/2 h-[48rem] w-[90rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.045),transparent)]" />
         </div>
         <CompareProvider cards={compareCards}>
           <Header />

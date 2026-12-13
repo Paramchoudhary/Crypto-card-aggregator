@@ -96,7 +96,7 @@ export function CompareTable({ cards, placement = 'compare' }: { cards: CryptoCa
                 <Link href={`/cards/${card.id}`} className="block max-w-[220px]">
                   <CardArt card={card} />
                 </Link>
-                <Link href={`/cards/${card.id}`} className="mt-3 block font-semibold text-white hover:text-accent">
+                <Link href={`/cards/${card.id}`} className="mt-3 block font-semibold text-white decoration-white/30 underline-offset-4 hover:underline">
                   {card.name}
                 </Link>
                 <GetCardButton cardId={card.id} cardName={card.name} placement={placement} size="sm" className="mt-3 w-full" />

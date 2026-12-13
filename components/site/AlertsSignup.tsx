@@ -27,11 +27,10 @@ export function AlertsSignup({ endpoint, closedCount }: { endpoint: string; clos
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-linear-to-br from-surface-2 via-surface to-[#141a06] p-8 sm:p-10">
-      <div aria-hidden="true" className="absolute -right-24 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(209,248,102,0.18),transparent)]" />
+    <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-linear-to-br from-surface-2 to-surface p-8 sm:p-10">
       <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="max-w-xl">
-          <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-accent/15 text-accent ring-1 ring-inset ring-accent/25">
+          <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-white/[0.06] text-zinc-200 ring-1 ring-inset ring-white/10">
             <BellRing className="size-5" aria-hidden="true" />
           </span>
           <h2 className="mt-5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Get warned before your card changes</h2>

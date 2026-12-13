@@ -11,10 +11,10 @@
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.14);
   --color-muted: #8b919c;
-  --color-accent: #d1f866;
-  --color-accent-strong: #b8e640;
-  --color-accent-ink: #0d1203;
-  --color-good: #4ade80;
+  --color-accent: #f3f1ea;
+  --color-accent-strong: #e2dfd6;
+  --color-accent-ink: #0a0b0d;
+  --color-good: #5ec796;
   --color-warn: #fbbf24;
   --color-bad: #f87171;
 
@@ -94,21 +94,6 @@
   input[type='number'] {
     -moz-appearance: textfield;
   }
-}
-
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-@utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-}
-
-@utility mask-radial {
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 100%);
 }
 
 @utility text-balance {

@@ -126,7 +126,7 @@ export default async function PairPage({ params }: { params: Promise<{ pair: str
             { name: `${a.name} vs ${b.name}`, href: `/compare/${pair}` },
           ]}
         />
-        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Head to head · {monthYear(LAST_REVIEWED)}</p>
+        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">Head to head · {monthYear(LAST_REVIEWED)}</p>
         <h1 className="mt-3 max-w-4xl text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           {a.name} vs {b.name}
         </h1>
@@ -139,7 +139,7 @@ export default async function PairPage({ params }: { params: Promise<{ pair: str
                 <CardArt card={card} />
               </Link>
               <div className="min-w-0">
-                <Link href={`/cards/${card.id}`} className="text-lg font-semibold text-white hover:text-accent">
+                <Link href={`/cards/${card.id}`} className="text-lg font-semibold text-white decoration-white/30 underline-offset-4 hover:underline">
                   {card.name}
                 </Link>
                 <p className="mt-1 text-sm text-muted">{card.cashbackMax ? `Up to ${formatPct(card.cashbackMax)} back` : 'No cashback'} · {feeShort(card)} · {fxLabel(card)} FX</p>
@@ -167,7 +167,7 @@ export default async function PairPage({ params }: { params: Promise<{ pair: str
                       <IssuerLogo src={card.logo} name={card.issuer} className="size-7 rounded-full" />
                       <div className="h-7 overflow-hidden rounded-lg bg-white/[0.04]">
                         <div
-                          className={value != null && value < 0 ? 'h-full rounded-lg bg-bad/60' : 'h-full rounded-lg bg-accent/80'}
+                          className={value != null && value < 0 ? 'h-full rounded-lg bg-bad/60' : 'h-full rounded-lg bg-accent/55'}
                           style={{ width: `${Math.max(2, (Math.abs(value ?? 0) / maxAbs) * 100)}%` }}
                         />
                       </div>
