@@ -22,19 +22,17 @@ export function Hero({ cards, showcase, rates, latest, lastReviewed, stats }: Pr
       <Container className="grid items-center gap-12 pb-16 pt-8 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-16">
         <div className="animate-fade-up">
           {latest && (
-            <Link
-              href="/updates"
-              className="group inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-1 pr-3 text-xs text-zinc-300 transition hover:border-line-strong"
-            >
-              <span className="rounded-full bg-accent px-2 py-0.5 font-semibold text-accent-ink">New</span>
+            <Link href="/updates" className="group inline-flex max-w-full items-center gap-3 text-sm text-zinc-400 transition-colors hover:text-white">
+              <time dateTime={latest.date} className="shrink-0 font-mono text-xs text-zinc-500">
+                {formatDate(latest.date, 'short')}
+              </time>
+              <span className="h-3.5 w-px shrink-0 bg-line-strong" aria-hidden="true" />
               <span className="truncate">{latest.title}</span>
               <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           )}
-          <h1 className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.1rem]">
-            Find the crypto card that{' '}
-            <span className="bg-linear-to-r from-accent via-[#e8ffa8] to-accent bg-clip-text text-transparent">actually pays you</span> the
-            most.
+          <h1 className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-zinc-500 sm:text-6xl lg:text-[4.1rem]">
+            Find the crypto card that <span className="text-white">actually pays you</span> the most.
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-zinc-400">
             Compare {cards.length} live crypto cards by real cashback after caps and fees, availability in your country, custody and KYC.
@@ -43,7 +41,7 @@ export function Hero({ cards, showcase, rates, latest, lastReviewed, stats }: Pr
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#cards"
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-black transition hover:bg-zinc-200"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong"
             >
               Browse all cards
               <ArrowRight className="size-4" aria-hidden="true" />
