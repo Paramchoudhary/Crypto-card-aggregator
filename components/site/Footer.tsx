@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { Rss } from 'lucide-react';
 import { Logo } from './Logo';
+import { LAST_REVIEWED } from '@/lib/data/cards';
 import { featuredCountries } from '@/lib/data/countries';
+import { formatDate } from '@/lib/format';
 import { RISK_WARNING, site } from '@/lib/site';
 
 const FOOTER_COUNTRIES = ['IN', 'US', 'GB', 'AE', 'NG', 'BR', 'PH', 'DE', 'CA', 'AU', 'TR', 'ID'];
@@ -18,7 +20,7 @@ export function Footer() {
               Independent comparison of crypto debit and credit cards. We check every listing against official sources and
               rank cards by what they actually pay you.
             </p>
-            <a href="/updates/feed.xml" className="mt-5 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-accent">
+            <a href="/updates/feed.xml" className="mt-5 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white">
               <Rss className="size-4" aria-hidden="true" />
               Card changes RSS feed
             </a>
@@ -68,7 +70,10 @@ export function Footer() {
             Some links are affiliate links: if you sign up through them we may earn a commission at no cost to you. It never
             changes our rankings. Rates, fees and availability change often; always confirm on the issuer&apos;s site.
           </p>
-          <p>© {new Date().getUTCFullYear()} CryptoAgg. Card names and logos belong to their owners.</p>
+          <p>
+            © {new Date().getUTCFullYear()} CryptoAgg. Card data last checked {formatDate(LAST_REVIEWED)}. Card names and logos belong to
+            their owners.
+          </p>
         </div>
       </div>
     </footer>

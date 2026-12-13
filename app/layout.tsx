@@ -9,8 +9,7 @@ import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { JsonLd } from '@/components/site/JsonLd';
 import { CompareProvider } from '@/components/compare/CompareProvider';
 import { CompareTray } from '@/components/compare/CompareTray';
-import { cards, LAST_REVIEWED } from '@/lib/data/cards';
-import { formatDate } from '@/lib/format';
+import { cards } from '@/lib/data/cards';
 import { absoluteUrl, site } from '@/lib/site';
 import { RSS_ALTERNATE } from '@/lib/seo';
 
@@ -102,7 +101,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="bg-grid mask-radial absolute inset-x-0 top-0 h-[60rem]" />
         </div>
         <CompareProvider cards={compareCards}>
-          <Header verifiedLabel={`All cards verified ${formatDate(LAST_REVIEWED, 'short')}`} />
+          <Header />
           <main id="main">{children}</main>
           <Footer />
           <CompareTray />
