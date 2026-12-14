@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, MapPin } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { CryptoCard } from '@/lib/types';
 import { spendCurrencies } from '@/lib/data/countries';
 import { formatMoney, formatPct } from '@/lib/format';
 import type { RatesSnapshot } from '@/lib/fx';
 import { cn } from '@/lib/cn';
 import { IssuerLogo } from '@/components/cards/IssuerLogo';
+import { Flag } from '@/components/site/Flag';
 import { useCalcState } from './useCalcState';
 
 export function QuickCalc({ cards, rates }: { cards: CryptoCard[]; rates: RatesSnapshot }) {
@@ -21,8 +22,8 @@ export function QuickCalc({ cards, rates }: { cards: CryptoCard[]; rates: RatesS
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold text-white">What would you earn?</p>
         {country && (
-          <span className="inline-flex items-center gap-1 text-xs text-muted">
-            <MapPin className="size-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+            <Flag code={country.code} className="text-sm" />
             {country.name}
           </span>
         )}

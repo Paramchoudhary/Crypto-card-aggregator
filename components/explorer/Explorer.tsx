@@ -12,6 +12,7 @@ import { useVisitorCountry } from '@/lib/useVisitorCountry';
 import { cn } from '@/lib/cn';
 import { CardTile } from '@/components/cards/CardTile';
 import { CardRow } from '@/components/cards/CardRow';
+import { Flag as CountryFlag } from '@/components/site/Flag';
 
 type Flag = 'self' | 'nofee' | 'nofx' | 'cashback' | 'nokyc' | 'credit' | 'metal';
 
@@ -295,7 +296,7 @@ export function Explorer({ cards, heading, initialLimit }: { cards: CryptoCard[]
 
       {suggestion && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-accent/20 bg-accent/[0.06] px-4 py-3 text-sm">
-          <MapPin className="size-4 text-accent" aria-hidden="true" />
+          <CountryFlag code={suggestion.code} className="text-lg" />
           <span className="text-zinc-200">Browsing from {suggestion.name}?</span>
           <button
             type="button"
