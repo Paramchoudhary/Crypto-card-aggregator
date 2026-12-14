@@ -157,7 +157,12 @@ export default async function HomePage() {
 
       <section className="py-14 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="FAQ" title="Crypto cards, answered" description="Straight answers to what people ask before picking a card." />
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Crypto cards, answered"
+            description="Straight answers to what people ask before picking a card."
+            className="self-start lg:sticky lg:top-24"
+          />
           <Faq items={HOME_FAQ} />
         </Container>
       </section>

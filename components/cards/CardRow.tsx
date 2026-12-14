@@ -13,7 +13,7 @@ export function CardRow({ card, availability }: { card: CryptoCard; availability
       <div className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
         <IssuerLogo src={card.logo} name={card.issuer} className="size-10" />
         <div className="min-w-0">
-          <Link href={`/cards/${card.id}`} className="block truncate font-semibold text-white after:absolute after:inset-0 hover:text-accent">
+          <Link href={`/cards/${card.id}`} className="block truncate font-semibold text-white after:absolute after:inset-0 decoration-white/30 underline-offset-4 hover:underline">
             {card.name}
           </Link>
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted">

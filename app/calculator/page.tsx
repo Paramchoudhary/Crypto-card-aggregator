@@ -54,7 +54,7 @@ export default async function CalculatorPage() {
         <Calculator cards={cards} rates={rates} />
       </div>
       <section className="mt-20 grid gap-10 border-t border-line pt-14 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading eyebrow="FAQ" title="How the numbers work" />
+        <SectionHeading eyebrow="FAQ" title="How the numbers work" className="self-start lg:sticky lg:top-24" />
         <Faq items={FAQ} />
       </section>
     </Container>

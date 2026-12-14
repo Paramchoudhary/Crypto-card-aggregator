@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, Sparkles, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { cn } from '@/lib/cn';
 
@@ -16,7 +16,7 @@ const NAV = [
   { href: '/updates', label: 'Updates' },
 ];
 
-export function Header({ verifiedLabel }: { verifiedLabel: string }) {
+export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -56,18 +56,10 @@ export function Header({ verifiedLabel }: { verifiedLabel: string }) {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs text-muted xl:inline-flex">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-60" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-good" />
-            </span>
-            {verifiedLabel}
-          </span>
           <Link
             href="/calculator"
-            className="hidden h-9 items-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong sm:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong sm:inline-flex"
           >
-            <Sparkles className="size-4" aria-hidden="true" />
             Find my card
           </Link>
           <button
@@ -101,9 +93,8 @@ export function Header({ verifiedLabel }: { verifiedLabel: string }) {
           ))}
           <Link
             href="/calculator"
-            className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent text-base font-semibold text-accent-ink"
+            className="mt-2 inline-flex h-12 items-center justify-center rounded-xl bg-accent text-base font-medium text-accent-ink"
           >
-            <Sparkles className="size-4" aria-hidden="true" />
             Find my card
           </Link>
         </nav>
