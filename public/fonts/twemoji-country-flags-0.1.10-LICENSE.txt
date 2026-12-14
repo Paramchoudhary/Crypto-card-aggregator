@@ -1,0 +1,10 @@
+twemoji-country-flags-0.1.10.woff2
+
+The flag images in this font are from Twemoji (https://github.com/twitter/twemoji),
+Copyright Twitter, Inc and other contributors, licensed under CC-BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+
+The font is the flag-only subset of Twemoji Mozilla (https://github.com/mozilla/twemoji-colr)
+made by TalkJS and published in country-flag-emoji-polyfill 0.1.10
+(https://github.com/talkjs/country-flag-emoji-polyfill). It is redistributed here unchanged.
+The polyfill code is MIT-licensed, Copyright (c) 2022 TalkJS.

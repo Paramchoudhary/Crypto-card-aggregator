@@ -7,6 +7,7 @@ import { monthYear, pageMetadata } from '@/lib/seo';
 import { Container, SectionHeading } from '@/components/site/Section';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { IssuerLogo } from '@/components/cards/IssuerLogo';
+import { Flag } from '@/components/site/Flag';
 
 export const metadata = pageMetadata({
   title: `Best Crypto Cards by Country (${monthYear(LAST_REVIEWED)})`,
@@ -55,14 +56,15 @@ export default function CountriesPage() {
               <li key={c.code}>
                 <Link
                   href={`/best-crypto-cards/${c.slug}`}
-                  className="group flex h-full flex-col justify-between gap-3 rounded-xl border border-line bg-surface/60 p-4 transition hover:border-accent/30 hover:bg-surface-2"
+                  className="group flex h-full flex-col rounded-xl border border-line bg-surface/60 p-4 transition hover:border-accent/30 hover:bg-surface-2"
                 >
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="truncate font-medium text-white">{c.name}</span>
-                    <span className="font-mono text-xs text-zinc-500">{guides.get(c.code)!.available.length}</span>
+                  <span className="flex items-start justify-between gap-2">
+                    <Flag code={c.code} className="text-[28px]" />
+                    <span className="font-mono text-xs text-zinc-500">{guides.get(c.code)!.available.length} cards</span>
                   </span>
+                  <span className="mt-2.5 font-medium leading-snug text-white">{c.name}</span>
                   {top && (
-                    <span className="flex items-center gap-2 text-xs text-muted">
+                    <span className="mt-auto flex items-center gap-2 pt-3 text-xs text-muted">
                       <IssuerLogo src={top.card.logo} name={top.card.issuer} className="size-5 rounded-full" />
                       <span className="truncate">Top: {top.card.issuer}</span>
                     </span>
@@ -89,9 +91,7 @@ export default function CountriesPage() {
                       className="group flex items-center justify-between gap-3 rounded-lg px-2 py-2 transition hover:bg-white/[0.03]"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="inline-flex h-5 w-7 shrink-0 items-center justify-center rounded bg-white/[0.06] font-mono text-[10px] font-semibold text-zinc-400">
-                          {c.code}
-                        </span>
+                        <Flag code={c.code} className="text-xl" />
                         <span className="truncate text-sm text-zinc-200 group-hover:text-white">{c.name}</span>
                       </span>
                       <span className="shrink-0 text-xs text-muted">
