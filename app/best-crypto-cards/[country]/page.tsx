@@ -16,6 +16,7 @@ import { cn } from '@/lib/cn';
 import { Container, SectionHeading } from '@/components/site/Section';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { Faq } from '@/components/site/Faq';
+import { Flag } from '@/components/site/Flag';
 import { JsonLd } from '@/components/site/JsonLd';
 import { CardArt } from '@/components/cards/CardArt';
 import { GetCardButton } from '@/components/cards/GetCardButton';
@@ -130,7 +131,12 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
           as="h1"
           className="mt-6"
           eyebrow={`Country guide · ${monthYear(LAST_REVIEWED)}`}
-          title={`Best crypto cards in ${country.name}`}
+          title={
+            <>
+              <Flag code={country.code} className="mr-3" />
+              Best crypto cards in {country.name}
+            </>
+          }
           description={`${guide.available.length} cards accept residents of ${country.name}. We ranked them by what each would pay you on ${spendText} a month of spending in ${country.currency}, after cashback caps, FX fees, per-purchase fees and card fees.`}
         />
         <dl className="mt-8 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
