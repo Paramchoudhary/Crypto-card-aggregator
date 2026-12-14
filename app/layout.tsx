@@ -7,6 +7,7 @@ import { Footer } from '@/components/site/Footer';
 import { Analytics } from '@/components/site/Analytics';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { JsonLd } from '@/components/site/JsonLd';
+import { FlagEmojiPolyfill } from '@/components/site/FlagEmojiPolyfill';
 import { CompareProvider } from '@/components/compare/CompareProvider';
 import { CompareTray } from '@/components/compare/CompareTray';
 import { cards } from '@/lib/data/cards';
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ConsentBanner />
         <JsonLd data={organizationLd} />
         <Analytics />
+        <FlagEmojiPolyfill />
       </body>
     </html>
   );

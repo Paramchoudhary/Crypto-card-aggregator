@@ -64,6 +64,16 @@ on `/disclosure` update automatically. If a programme doesn't accept traffic fro
 
 Exchange rates for the calculators are fetched at build time and revalidated daily, with built-in fallback rates (`lib/fx.ts`).
 
+## Country flags
+
+Country names are shown with their flag emoji (`components/site/Flag.tsx`). Chrome and Edge on Windows have no flag glyphs, so
+`components/site/FlagEmojiPolyfill.tsx` uses [country-flag-emoji-polyfill](https://github.com/talkjs/country-flag-emoji-polyfill)
+to load a flag-only font, `public/fonts/twemoji-country-flags-0.1.10.woff2`, on those browsers only. The flag art is from
+[Twemoji](https://github.com/twitter/twemoji) (© Twitter, Inc and other contributors) and is licensed under
+[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/); the notice is in `public/fonts/twemoji-country-flags-0.1.10-LICENSE.txt`.
+When upgrading the package, copy the new font from `node_modules/country-flag-emoji-polyfill/dist/` under a new versioned name
+and point `FLAG_FONT_URL` in `lib/flags.ts` at it, because `/fonts/*` is served with an immutable cache header.
+
 ## Environment variables
 
 Both are optional. Set them in Vercel under Project Settings > Environment Variables.
